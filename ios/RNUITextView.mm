@@ -383,6 +383,14 @@ static NSLineBreakMode RCTNSLineBreakModeFromEllipsizeMode(RNUITextViewEllipsize
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch
 {
   if (gestureRecognizer == _outsideTapRecognizer) {
+    // The recognizer sits on the window, one per text view, so every touch
+    // anywhere asks each of them. It only ever clears a selection, so with
+    // none there is nothing to decide: skip the window-wide hit test, which
+    // a screen of these views would otherwise run once per view per touch.
+    UITextRange *selection = _textView.selectedTextRange;
+    if (selection == nil || selection.isEmpty) {
+      return NO;
+    }
     UIWindow *window = touch.window;
     if (!window) {
       return NO;
