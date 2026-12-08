@@ -264,7 +264,12 @@ static NSLineBreakMode RCTNSLineBreakModeFromEllipsizeMode(RNUITextViewEllipsize
   const auto &props = *std::static_pointer_cast<RNUITextViewProps const>(_props);
 
   const auto attrString = _state->getData().attributedString;
-  const auto convertedAttrString = RCTNSAttributedStringFromAttributedString(attrString);
+  // Center the glyphs in a line taller than the font, as React Native's
+  // Text does and as RCTTextLayoutManager measured them. Without the
+  // baseline offset they sit on the floor of each line.
+  NSMutableAttributedString *convertedAttrString =
+      [RCTNSAttributedStringFromAttributedString(attrString) mutableCopy];
+  RCTApplyBaselineOffset(convertedAttrString);
 
   // Setting attributedText clears any active text selection. Bail out entirely
   // when neither the text nor its layout changed so a JS-side state update made
