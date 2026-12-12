@@ -240,10 +240,16 @@ static NSLineBreakMode RCTNSLineBreakModeFromEllipsizeMode(RNUITextViewEllipsize
   // Keep the inner view in sync synchronously, like RCTParagraphComponentView.
   // Deferring this to drawRect can leave UITextView at an intermediate width
   // after a rotation because display invalidations may be coalesced.
-  if (!CGRectEqualToRect(_textView.frame, _view.frame)) {
+  // Fabric can hand over a height a fraction of a point below the measured
+  // text (e.g. 575.99988 for 576). TextKit then drops the whole last line,
+  // even without a line limit. Round the height up to a device pixel.
+  CGRect textFrame = _view.frame;
+  const CGFloat scale = MAX(1, self.traitCollection.displayScale);
+  textFrame.size.height = std::ceil(textFrame.size.height * scale) / scale;
+  if (!CGRectEqualToRect(_textView.frame, textFrame)) {
     const NSRange savedRange = _textView.selectedRange;
     _suppressSelectionChange = YES;
-    _textView.frame = _view.frame;
+    _textView.frame = textFrame;
     if (savedRange.location != NSNotFound &&
         NSMaxRange(savedRange) <= _textView.attributedText.length) {
       _textView.selectedRange = savedRange;
