@@ -60,6 +60,9 @@ public:
     return traits;
   }
 
+  void setTextLayoutManager(
+      std::shared_ptr<const TextLayoutManager> textLayoutManager);
+
   void layout(LayoutContext layoutContext) override;
 
   Size measureContent(
@@ -67,6 +70,8 @@ public:
       const LayoutConstraints& layoutConstraints) const override;
 
 private:
+  std::shared_ptr<const TextLayoutManager> textLayoutManager_;
+
   RNUITextViewContent getContentWithMeasuredAttachments(
       const LayoutContext& layoutContext,
       const LayoutConstraints& layoutConstraints,
