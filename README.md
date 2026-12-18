@@ -1,5 +1,3 @@
-![image](https://haileyok.com/content/images/size/w1920/2024/01/IMG_4730.jpeg)
-
 ### Note about support for this library
 
 This library was made for the
