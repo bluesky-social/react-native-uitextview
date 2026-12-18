@@ -79,7 +79,7 @@
     "react-native-builder-bob": "0.43.0",
     "react-native-test-app": "5.4.5",
     "release-it": "^19.0.1",
-    "turbo": "^1.10.7",
+    "turbo": "^2.0.0",
     "typescript": "^5.8.3"
   },
   "peerDependencies": {
