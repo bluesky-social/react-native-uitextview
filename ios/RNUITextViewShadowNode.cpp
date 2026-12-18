@@ -40,6 +40,12 @@ RNUITextViewShadowNode::RNUITextViewShadowNode(
 ) : ConcreteViewShadowNode(sourceShadowNode, fragment) {
 };
 
+void RNUITextViewShadowNode::setTextLayoutManager(
+    std::shared_ptr<const TextLayoutManager> textLayoutManager) {
+  ensureUnsealed();
+  textLayoutManager_ = std::move(textLayoutManager);
+}
+
 Size RNUITextViewShadowNode::measureContent(
   const LayoutContext& layoutContext,
   const LayoutConstraints& layoutConstraints) const {
@@ -52,9 +58,9 @@ Size RNUITextViewShadowNode::measureContent(
       .pointScaleFactor = layoutContext.pointScaleFactor,
       .surfaceId = getSurfaceId(),
     };
-    const auto textLayoutManager = std::make_shared<const TextLayoutManager>(getContextContainer());
+    react_native_assert(textLayoutManager_);
 
-    return textLayoutManager->measure(
+    return textLayoutManager_->measure(
       AttributedStringBox{content.attributedString},
       paragraphAttributes,
       textLayoutContext,
@@ -254,9 +260,8 @@ void RNUITextViewShadowNode::layout(LayoutContext layoutContext) {
     .pointScaleFactor = layoutContext.pointScaleFactor,
     .surfaceId = getSurfaceId(),
   };
-  const auto textLayoutManager =
-      std::make_shared<const TextLayoutManager>(getContextContainer());
-  const auto measurement = textLayoutManager->measure(
+  react_native_assert(textLayoutManager_);
+  const auto measurement = textLayoutManager_->measure(
       AttributedStringBox{content.attributedString},
       paragraphAttributes,
       textLayoutContext,
