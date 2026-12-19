@@ -3117,11 +3117,11 @@ __metadata:
   linkType: hard
 
 "@evilmartians/lefthook@npm:^1.5.0":
-  version: 1.11.12
-  resolution: "@evilmartians/lefthook@npm:1.11.12"
+  version: 1.13.6
+  resolution: "@evilmartians/lefthook@npm:1.13.6"
   bin:
     lefthook: bin/index.js
-  checksum: 11419c0a4564ef27d42c231a47676454edbef9679d3140be80862145c03e84ffdb576ab5ff51fd86a337c67b8397101321a90a0d3712531409362d6ed437ac02
+  checksum: 6cceca3e874015678f50818ae14a74d959816cfaba6638f8852d007332404d6819b15c71538985a3650a1ef057aa6975c17fadfe43ece7a0da1aeb9faaf02946
   conditions: (os=darwin | os=linux | os=win32) & (cpu=x64 | cpu=arm64 | cpu=ia32)
   languageName: node
   linkType: hard
